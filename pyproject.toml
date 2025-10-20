@@ -1,0 +1,18 @@
+[tool.poetry]
+name = "reflex-sample-app"
+version = "0.1.0"
+description = ""
+authors = ["Anwesh43 <anweshthecool0@gmail.com>"]
+readme = "README.md"
+
+[tool.poetry.dependencies]
+python = "^3.13"
+reflex = "^0.8.15"
+python-dotenv = "^1.1.1"
+requests = "^2.32.5"
+openai-agents = "^0.4.0"
+
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
