@@ -14,6 +14,7 @@ class State(rx.State):
     text: str = "Result will come here"
     loading: bool = False
     inputText: str
+    done: bool = False
 
     @rx.event
     def changeText(self, value: str):
@@ -21,8 +22,10 @@ class State(rx.State):
 
     @rx.event
     async def callAgent(self):
+        self.done = False
         print("INPUT_TEXT", self.inputText)
         self.loading = True
+        yield
         print("LOADING", self.loading)
         jsonStr = await runPrompt(self.inputText)
         self.loading = False
@@ -30,6 +33,7 @@ class State(rx.State):
         jsonData = json.loads(jsonStr)
         self.imageSrc = jsonData["imageUrl"]
         self.text = jsonData["fullName"]
+        self.done = True
 
 
 def index() -> rx.Component:
@@ -46,12 +50,18 @@ def index() -> rx.Component:
                     id="t1",
                     on_change=State.changeText
                 ),
-                rx.cond(
-                    State.loading,
-                    rx.button(rx.spinner(loading=True), disabled=True),
-                    rx.button("Ask", on_click=State.callAgent,
-                              variant='solid', color_scheme='green', size='2')
-                )
+                rx.flex(
+                    rx.cond(
+                        State.loading,
+                        rx.button(rx.spinner(loading=True),
+                                  disabled=True, width="100%"),
+                        rx.button("Ask", on_click=State.callAgent,
+                                  variant='solid', color_scheme='green', size='3', width="100%")
+                    ),
+                    width="100%"
+                ),
+                rx.cond(State.done, rx.image(
+                    src="agent_graph.png", width="100%", height="auto"))
             )
         ),
     )

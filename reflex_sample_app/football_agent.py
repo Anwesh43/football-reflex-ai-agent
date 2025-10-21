@@ -1,6 +1,7 @@
 from agents import Agent, Runner, function_tool
 from reflex_sample_app.football_service import FootballService
 import json
+from agents.extensions.visualization import draw_graph
 
 fs = FootballService()
 
@@ -29,6 +30,7 @@ agent = Agent(name="football agent", instructions="You are a helpful agent, whic
 
 async def runPrompt(prompt: str):
     result = await Runner.run(agent, prompt)
+    draw_graph(agent, filename='assets/agent_graph')
     return result.final_output
 
 
